@@ -27,7 +27,10 @@ class CategoryService
     }
 
     /**
-     * An article needs at least one category, so a used category is kept.
+	 * Supprime la categorie indiqué, sauf si au moins un article l'utilise
+	 * @param Category $category la catégorie à supprimer
+	 * 
+	 * @return bool false si la suppression est refusée
      */
     public function delete(Category $category): bool
     {

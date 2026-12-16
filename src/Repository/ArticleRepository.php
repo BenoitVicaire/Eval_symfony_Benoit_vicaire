@@ -18,31 +18,8 @@ class ArticleRepository extends ServiceEntityRepository
         parent::__construct($registry, Article::class);
     }
 
-//    /**
-//     * @return Article[] Returns an array of Article objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('a')
-//            ->andWhere('a.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('a.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Article
-//    {
-//        return $this->createQueryBuilder('a')
-//            ->andWhere('a.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
 	/**
+	 * Retourne la liste de tout les articles
 	 * @return Article[]
 	 */
 	public function findLatest():array
@@ -54,6 +31,10 @@ class ArticleRepository extends ServiceEntityRepository
 	}
 
 	/**
+	 * Recherche les articles d'une catégories, du plus récent au plus ancien
+	 * 
+	 * @param Category $category la catégorie sélectionnée
+	 * 
 	 * @return Article[]
 	 */
 	public function findByCategory(Category $category): array
@@ -66,8 +47,12 @@ class ArticleRepository extends ServiceEntityRepository
 		->getQuery()
 		->getResult();
 	}
-	
+
 	/**
+	 * Cherche la liste des articles écris par un Utilisateur
+	 * 
+	 * @param User $user un utilisateur
+	 * 
 	 * @return Article[]
 	 */
 	public function findByAuthor(User $user): array

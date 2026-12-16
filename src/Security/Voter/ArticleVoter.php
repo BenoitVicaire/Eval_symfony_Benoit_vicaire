@@ -8,6 +8,10 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
+
+/*
+* Seul un admin ou l'auteur d'un article peux le modifier/supprimer 
+**/
 class ArticleVoter extends Voter
 {
     public function __construct(private readonly Security $security)

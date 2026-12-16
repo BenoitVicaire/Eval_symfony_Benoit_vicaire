@@ -39,7 +39,9 @@ class ArticleService
 		return $this->articles->findByAuthor($author);
 	}
 
-
+	/**
+	 * L'auteur et la date de création sont définis coté serveur.
+	 */
 	public function create(Article $article, User $user): void
 	{
 		$article->setAuthor($user);
