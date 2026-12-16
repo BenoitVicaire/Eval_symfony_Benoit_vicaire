@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Article;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\Category;
 
 /**
  * @extends ServiceEntityRepository<Article>
@@ -40,4 +41,29 @@ class ArticleRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+	/**
+	 * @return Article[]
+	 */
+	public function findLatest():array
+	{
+		return $this->createQueryBuilder('a')
+		->orderBy('a.createdAt','DESC')
+		->getQuery()
+		->getResult();
+	}
+
+	/**
+	 * @return Article[]
+	 */
+	public function findByCategory(Category $category): array
+	{
+		return $this->createQueryBuilder('a')
+		->innerJoin('a.categories', 'c')
+		->andWhere('c = :category')
+		->setParameter('category', $category)
+		->orderBy('a.createdAt','DESC')
+		->getQuery()
+		->getResult();
+	}
+
 }

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles{% endblock %}
+
+{% block body %}
+    <h1>Articles</h1>
+
+    <nav>
+        <a href="{{ path('article_index') }}">Toutes</a>
+        {% for category in categories %}
+            <a href="{{ path('article_index', {category: category.id}) }}">{{ category.name }}</a>
+        {% endfor %}
+    </nav>
+
+    {% for article in articles %}
+        <article>
+            <h2><a href="{{ path('article_show', {id: article.id}) }}">{{ article.title }}</a></h2>
+            <p>
+                Par {{ article.author.username }}, le {{ article.createdAt|date('d/m/Y H:i') }}
+                — {% for category in article.categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+        </article>
+    {% else %}
+        <p>Aucun article ne correspond à cette sélection.</p>
+    {% endfor %}
+{% endblock %}

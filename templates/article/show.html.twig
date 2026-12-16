@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ article.title }}</h1>
+    <p>Par {{ article.author.username }}, le {{ article.createdAt|date('d/m/Y H:i') }}</p>
+    <p>{% for category in article.categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <div>{{ article.content|nl2br }}</div>
+    <a href="{{ path('article_index') }}">Retour à la liste</a>
+{% endblock %}
