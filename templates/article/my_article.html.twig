@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes articles{% endblock %}
+
+{% block body %}
+    <h1>Mes articles</h1>
+    <a href="{{ path('article_create') }}">Nouvel article</a>
+
+    {% for article in articles %}
+        <article>
+            <h2><a href="{{ path('article_show', {id: article.id}) }}">{{ article.title }}</a></h2>
+            <p>
+                Le {{ article.createdAt|date('d/m/Y H:i') }}
+                — {% for category in article.categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+            <a href="{{ path('article_update', {id: article.id}) }}">Modifier</a>
+        </article>
+    {% else %}
+        <p>Vous n'avez pas encore d'article.</p>
+    {% endfor %}
+{% endblock %}

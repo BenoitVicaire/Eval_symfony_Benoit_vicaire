@@ -7,5 +7,15 @@
     <p>Par {{ article.author.username }}, le {{ article.createdAt|date('d/m/Y H:i') }}</p>
     <p>{% for category in article.categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
     <div>{{ article.content|nl2br }}</div>
+	{% if is_granted('ARTICLE_EDIT', article) %}
+		<a href="{{ path('article_update', {id: article.id}) }}">Modifier</a>
+
+		<form method="post" action="{{ path('article_delete', {id: article.id}) }}"
+			onsubmit="return confirm('Supprimer cet article ?') && confirm('Cette action est définitive. Confirmer ?');">
+			<input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+			<button type="submit">Supprimer</button>
+		</form>
+	{% endif %}
     <a href="{{ path('article_index') }}">Retour à la liste</a>
+
 {% endblock %}

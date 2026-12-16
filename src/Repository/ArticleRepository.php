@@ -6,6 +6,7 @@ use App\Entity\Article;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Category;
+use App\Entity\User;
 
 /**
  * @extends ServiceEntityRepository<Article>
@@ -62,6 +63,16 @@ class ArticleRepository extends ServiceEntityRepository
 		->andWhere('c = :category')
 		->setParameter('category', $category)
 		->orderBy('a.createdAt','DESC')
+		->getQuery()
+		->getResult();
+	}
+
+	public function findByAuthor(User $user): array
+	{
+		return $this->createQueryBuilder('a')
+		->andWhere('a.author = :user')
+		->setParameter('user', $user)
+		->orderBy('a.createdAt', 'DESC')
 		->getQuery()
 		->getResult();
 	}

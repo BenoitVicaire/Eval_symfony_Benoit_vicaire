@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ isEdit ? 'Modifier l\'article' : 'Nouvel article' }}{% endblock %}
+
+{% block body %}
+    <h1>{{ block('title') }}</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">{{ isEdit ? 'Mettre à jour' : 'Publier' }}</button>
+    {{ form_end(form) }}
+{% endblock %}
