@@ -66,7 +66,10 @@ class ArticleRepository extends ServiceEntityRepository
 		->getQuery()
 		->getResult();
 	}
-
+	
+	/**
+	 * @return Article[]
+	 */
 	public function findByAuthor(User $user): array
 	{
 		return $this->createQueryBuilder('a')
