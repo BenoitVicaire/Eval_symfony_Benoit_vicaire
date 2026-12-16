@@ -1,0 +1,7 @@
+<div{{ attributes.defaults({class: 'toasts'}) }}>
+    {% for type, messages in app.flashes(['success', 'error']) %}
+        {% for message in messages %}
+            <div class="toast toast-{{ type }}" role="{{ type == 'error' ? 'alert' : 'status' }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+</div>

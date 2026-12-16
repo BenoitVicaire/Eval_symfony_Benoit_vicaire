@@ -22,8 +22,12 @@ class AppFixtures extends Fixture
         $manager->persist($admin);
         $manager->persist($user);
 
-        $category = (new Category())->setName('Symfony');
-        $manager->persist($category);
+        $categories = [];
+        foreach (['Symfony', 'PHP', 'Doctrine', 'Sécurité', 'DevOps'] as $name) {
+            $category = (new Category())->setName($name);
+            $manager->persist($category);
+            $categories[$name] = $category;
+        }
 
         foreach ([$admin, $user] as $author) {
             $article = (new Article())
@@ -31,7 +35,8 @@ class AppFixtures extends Fixture
                 ->setContent('Contenu de démonstration.')
                 ->setCreatedAt(new \DateTimeImmutable())
                 ->setAuthor($author)
-                ->addCategory($category);
+                ->addCategory($categories['Symfony'])
+                ->addCategory($categories['PHP']);
             $manager->persist($article);
         }
 

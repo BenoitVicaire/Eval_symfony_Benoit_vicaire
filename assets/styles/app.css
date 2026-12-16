@@ -1,3 +1,32 @@
 body {
     background-color: skyblue;
 }
+
+.navbar {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.navbar-account {
+    display: flex;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+.toast {
+    margin: 0.75rem 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid;
+}
+
+.toast-success {
+    background: #e6f4ea;
+    border-color: #1e7e34;
+}
+
+.toast-error {
+    background: #fdecea;
+    border-color: #c0392b;
+}

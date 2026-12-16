@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <h1>Catégories</h1>
+
+    <h2>Nouvelle catégorie</h2>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Ajouter</button>
+    {{ form_end(form) }}
+
+    <h2>Catégories existantes</h2>
+    <ul>
+        {% for category in categories %}
+            <li>
+                {{ category.name }} ({{ category.articles|length }} article(s))
+
+                {% if category.articles is empty %}
+                    <form method="post" action="{{ path('category_delete', {id: category.id}) }}"
+                        onsubmit="return confirm('Supprimer cette catégorie ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete-category' ~ category.id) }}">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% else %}
+            <li>Aucune catégorie.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+<nav{{ attributes.defaults({class: 'navbar'}) }}>
+    <a href="{{ path('article_index') }}">Accueil</a>
+
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('my_article') }}">Mes articles</a>
+        <a href="{{ path('article_create') }}">Nouvel article</a>
+    {% endif %}
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('category_index') }}">Catégories</a>
+    {% endif %}
+
+    <div class="navbar-account">
+        {% if app.user %}
+            <span>{{ app.user.username }}</span>
+            <a href="{{ logout_path() }}">Déconnexion</a>
+        {% else %}
+            <a href="{{ path('app_login') }}">Connexion</a>
+            <a href="{{ path('app_register') }}">Inscription</a>
+        {% endif %}
+    </div>
+</nav>
