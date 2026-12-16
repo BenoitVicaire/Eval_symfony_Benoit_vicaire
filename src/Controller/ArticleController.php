@@ -6,6 +6,7 @@ use App\Entity\Article;
 use App\Form\ArticleType;
 use App\Repository\CategoryRepository;
 use App\Service\ArticleService;
+use App\Service\CategoryService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,6 +21,7 @@ final class ArticleController extends AbstractController
 	#[Route('/', name: 'article_index', methods: ['GET'])]
 	public function index(
 		ArticleService $articleService,
+		CategoryService $categoryService,
 		CategoryRepository $categories,
 		#[MapQueryParameter] ?int $category = null,
 	): Response {
@@ -32,7 +34,7 @@ final class ArticleController extends AbstractController
 			'articles' => $selected
 				? $articleService->getArticlesByCategory($selected)
 				: $articleService->getArticles(),
-			'categories' => $categories->findBy([], ['name' => 'ASC']),
+			'categories' => $categoryService->getCategories(),
 			'selected' => $selected
 		]);
 	}
@@ -40,7 +42,7 @@ final class ArticleController extends AbstractController
 	public function show(Article $article): Response
 	{
 		return $this->render('article/show.html.twig', [
-			'article' => $article
+				'article' => $article
 		]);
 	}
 
